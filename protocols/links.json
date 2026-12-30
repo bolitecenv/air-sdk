@@ -1,0 +1,9 @@
+{
+  "github": "https://github.com/demo/arm",
+  "open": "airbase://open/demo/arm",
+  "eda": "airbase://eda/?folder=%2Ftmp%2FMy%20PCB",
+  "folder": "/tmp/My PCB",
+  "draft": "http://localhost:25173/publish#title=Robot+%26+Arm&description=CAD%2BPCB",
+  "title": "Robot & Arm",
+  "description": "CAD+PCB"
+}

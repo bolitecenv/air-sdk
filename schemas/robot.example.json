@@ -1,0 +1,19 @@
+{
+  "schema_version":"2.0",
+  "id":"7bff2c70-3ec4-4c39-91f9-107e0f859da1",
+  "slug":"robot-lab",
+  "title":"Robot Lab",
+  "primary_mcu":"ESP32",
+  "visibility":"private",
+  "governance_mode":"local_git",
+  "modules":[
+    {"id":"board","provider":"air-eda","path":"electrical/manifest.json"},
+    {"id":"archive","provider":"air-eda","path":"export/controller.air-eda.zip","depends_on":["board"]},
+    {"id":"arm","provider":"solidcraft","path":"mechanics/arm.sc"},
+    {"id":"preview","provider":"model","path":"export/arm.glb","depends_on":["arm"]},
+    {"id":"firmware","provider":"code","path":"firmware"},
+    {"id":"image","provider":"code","path":"export/flash.bin","depends_on":["firmware"]},
+    {"id":"test","provider":"air-sim","path":"lab/motor.scenario.json","depends_on":["archive","image"]}
+  ],
+  "parts":[{"module":"arm","mpn":"DEMO-GEAR","qty":2,"spare":1,"supplier":"Example"}]
+}
