@@ -26,6 +26,14 @@ pub struct Part {
     pub spare: u32,
     #[serde(default)]
     pub supplier: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub unit: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub reference: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub original_supplier: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub purchase_url: String,
 }
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct Manifest {

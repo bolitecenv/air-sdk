@@ -5,6 +5,10 @@ export type Part = {
   qty: number;
   spare: number;
   supplier: string;
+  unit?: string;
+  reference?: string;
+  original_supplier?: string;
+  purchase_url?: string;
 };
 export type Manifest = {
   id: string;

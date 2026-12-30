@@ -33,6 +33,10 @@
         "module":{"$ref":"#/$defs/key"},
         "mpn":{"type":"string","minLength":1},
         "supplier":{"type":"string"},
+        "unit":{"type":"string"},
+        "reference":{"type":"string"},
+        "original_supplier":{"type":"string"},
+        "purchase_url":{"type":"string"},
         "qty":{"type":"integer","minimum":1,"maximum":4294967295},
         "spare":{"type":"integer","minimum":0,"maximum":4294967295}
       }
