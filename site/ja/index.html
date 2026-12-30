@@ -33,12 +33,19 @@ strong{font-size:clamp(20px,2vw,28px);letter-spacing:-.035em}
 pre{padding:20px;background:#162825;color:white;white-space:pre-wrap;overflow-wrap:anywhere}
 footer{justify-content:space-between}#feed a{display:block;border-bottom:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:32px;padding:40px 0}header{gap:12px}.brand{font-size:18px}.row{grid-template-columns:9% 1fr 7%}.row p{grid-column:2}.row b{grid-column:3;grid-row:1}.langs{margin-left:auto}nav{right:0}.links{gap:12px}figure{max-width:560px}h1{font-size:clamp(36px,8.4vw,56px)}}
-.cut{display:block;background:#fff;padding:10px 16px;cursor:pointer;font-size:14px}.cut input{accent-color:#b73412}
-figure:has(input:checked) #cover{display:none}
 .bars{margin:24px 0;max-width:640px}.bars div{display:grid;grid-template-columns:6em 1fr 2em;gap:14px;align-items:center;margin-block:10px}.bars meter{width:100%;height:22px}
+.model{display:flex;flex-direction:column;background:#e8ede7}
+.viewport{height:clamp(325px,34vw,500px);min-height:0}
+.viewport img,.viewport canvas{display:block;width:100%;height:100%;object-fit:contain}
+.viewport canvas{cursor:grab;touch-action:none}.viewport canvas:active{cursor:grabbing}
+.model fieldset{display:flex;justify-content:center;gap:6px;border:0;flex-wrap:wrap;margin:0;padding:8px}
+.model button{background:var(--paper);color:var(--ink);border:1px solid #bdc9bf;min-width:42px;height:42px;font-weight:bold;cursor:pointer;padding-inline:12px}
+.model button:hover{color:var(--red)}
+.model output{font-size:13px;text-align:center;padding:0 10px 12px}
+.model:fullscreen .viewport{flex:1}
 </style></head><body>
 <header><a class="brand" href="https://air-base-hub.com/ecosystem/ja/">AIR BASE</a>
-<div class="links"><details><summary>製品一覧</summary><nav><a href="https://base.air-base-hub.com/ja/">AIR BASE Desktop</a><a href="https://eda.air-base-hub.com/ja/">AIR EDA</a><a href="https://cad.air-base-hub.com/ja/">SolidCraft</a><a href="https://vp.air-base-hub.com/ja/">AIR Virtual Platform</a><a href="https://sdk.air-base-hub.com/ja/">AIR SDK</a><a href="https://air-base-hub.com/ecosystem/ja/mcp/">AIR DEV MCP</a><a href="https://air-base-hub.com/">AIR BASE HUB</a></nav></details><a href="https://air-base-hub.com/">HUB ↗</a></div>
+<div class="links"><details><summary>製品一覧</summary><nav><a href="https://base.air-base-hub.com/ja/">AIR BASE Desktop</a><a href="https://eda.air-base-hub.com/ja/">AIR EDA</a><a href="https://vp.air-base-hub.com/ja/">AIR Virtual Platform</a><a href="https://sdk.air-base-hub.com/ja/">AIR SDK</a><a href="https://air-base-hub.com/ecosystem/ja/mcp/">AIR DEV MCP</a><a href="https://air-base-hub.com/">AIR BASE HUB</a></nav></details><a href="https://air-base-hub.com/">HUB ↗</a></div>
 <div class="langs"><a href="https://sdk.air-base-hub.com/ja/" aria-current=page>日本語</a><a href="https://sdk.air-base-hub.com/en/" >EN</a><a href="https://sdk.air-base-hub.com/zh/" >中文</a></div></header>
 <main><div class="hero"><div><small>AIR / Developer tools</small>
 <h1>AIR SDK</h1><p>共通スキーマとRust・TypeScriptの型で、自作ツールからAIRのプロジェクトを扱えます。</p><div class="chips"><a href="https://github.com/bolitecenv/air-sdk/tree/main/schemas">JSON Schema</a><a href="https://github.com/bolitecenv/air-sdk">GitHub ↗</a><a href="https://github.com/bolitecenv/air-sdk/blob/main/schemas/robot.example.json">robot.example.json</a></div></div>
