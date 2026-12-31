@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "value": "Clock probe",
+      "package": "Probe",
+      "quantity": 2,
+      "boards": [
+        {
+          "id": "main",
+          "refs": [
+            "U6",
+            "U7"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "Sense probe",
+      "package": "Probe",
+      "quantity": 2,
+      "boards": [
+        {
+          "id": "io",
+          "refs": [
+            "U6",
+            "U7"
+          ]
+        }
+      ]
+    }
+  ]
+}
