@@ -3,9 +3,23 @@
 <title>AIR SDK · AIR Ecosystem</title><meta name="description" content="Use the shared schema and Rust or TypeScript types to read AIR projects in your own tools.">
 <meta property="og:title" content="AIR SDK"><meta property="og:description" content="Use the shared schema and Rust or TypeScript types to read AIR projects in your own tools.">
 <meta property="og:url" content="https://sdk.air-base-hub.com/en/"><link rel="canonical" href="https://sdk.air-base-hub.com/en/"><link rel="alternate" hreflang="ja" href="https://sdk.air-base-hub.com/ja/"><link rel="alternate" hreflang="en" href="https://sdk.air-base-hub.com/en/"><link rel="alternate" hreflang="zh" href="https://sdk.air-base-hub.com/zh/">
-<style>*{box-sizing:border-box}
-:root{--ink:#152725;--paper:#f7f7f1;--line:#cbd0c9;--red:#ba3b14}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}
+<style>/* AIR interface tokens. Keep design geometry and signal colors independent. */
+:root {
+  --air-ink: #152725;
+  --air-paper: #f7f7f1;
+  --air-muted: #475753;
+  --air-line: #cbd0c9;
+  --air-copper: #ba3b14;
+  --air-tint: #fbeae2;
+  --air-night: #102925;
+  --air-lit: #ff9e6e;
+  --air-radius: 6px;
+  --air-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
+  --air-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30'%3E%3Cpath fill='%23152725' d='M1 13l15 8 15-8v8l-15 8-15-8z'/%3E%3Cpath fill='%23ba3b14' fill-rule='evenodd' d='M1 9l15-8 15 8-15 8zM11 9l5 2.7L21 9l-5-2.7z'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+:root{--ink:var(--air-ink);--paper:var(--air-paper);--line:var(--air-line);--red:var(--air-copper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--air-font)}
 a{color:inherit;text-decoration:none}a:hover,summary:hover{color:var(--red);text-decoration:underline;text-underline-offset:5px}
 header,main,footer{width:min(1200px,91%);margin:auto}
 header,footer,.links,.chips,.langs{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
@@ -21,7 +35,7 @@ svg,img,video{display:block;width:100%;height:auto}
 figcaption,small,.tag{font:12px/1.6 ui-monospace,monospace;letter-spacing:.08em;color:var(--red);text-transform:uppercase}
 figcaption{padding:8px 16px;background:var(--ink);color:#fff}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(41px,4.6vw,72px);line-height:1.15;letter-spacing:-.055em;margin:24px 0;text-wrap:balance}
-h1 span{display:block}p{max-width:55ch;color:#475753;line-height:1.85;text-wrap:pretty}
+h1 span{display:block}p{max-width:55ch;color:var(--air-muted);line-height:1.85;text-wrap:pretty}
 .chips{margin-top:32px;gap:16px;font-weight:650;font-size:14px}
 .chips a:first-child{background:var(--ink);color:white;padding:13px 21px}.chips a:first-child:hover{background:var(--red)}
 section,footer{border-top:1px solid var(--ink);padding:32px 0 56px}
@@ -43,48 +57,112 @@ footer{justify-content:space-between}#feed a{display:block;border-bottom:1px sol
 .model button:hover{color:var(--red)}
 .model output{font-size:13px;text-align:center;padding:0 10px 12px}
 .model:fullscreen .viewport{flex:1}
+.system{display:grid;grid-template-columns: .84fr 1.16fr;align-items:center;gap:5%;padding:46px 0 58px}
+.system h1{font-size:clamp(34px,4.15vw,65px);line-height:1.22;letter-spacing:-.045em}
+.system h1 span{display:block}
+.system p{max-width:36em}
+.system .chips{gap:18px 22px}
+.system .chips a:first-child,.chips a:first-child{border-radius:6px}
+.circuit{border-radius:14px;overflow:hidden;color:white;background:radial-gradient(#35534c 0.85px,transparent 1px) 0 0/16px 16px,#102925;scroll-margin-top:24px}
+.circuit svg{font:650 17px system-ui,sans-serif}
+.circuit .zones{fill:#bcd4cb;font-weight:500}
+.circuit .wires,.circuit [data-part] path{stroke:#75998e;stroke-width:2.3;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.circuit [data-part]{fill:white;cursor:pointer;outline:none;text-decoration:none}
+.circuit [data-part] rect{fill:#1e3b36;stroke:#678a80;stroke-width:1.4}
+.circuit [data-part] path,.circuit .lit{stroke:#ff9e6e}
+.circuit .lit{stroke-width:3}
+.circuit .job{fill:#c3dbd1;font-size:16px;font-weight:400}
+.circuit .boundary{stroke:#66877e;stroke-dasharray:5 6}
+.circuit a.selected rect,.circuit a:hover rect{fill:#fff6ec;stroke:#ff9e6e;stroke-width:2.5}
+.circuit a.selected,.circuit a.selected .job,.circuit a:hover,.circuit a:hover .job{fill:#132c27}
+.circuit a.selected path,.circuit a:hover path{stroke:var(--red)}
+.circuit a:focus-visible rect{stroke:#ffe171;stroke-width:5}
+.map-note{border-top:1px solid #496560;background:#17352f;padding:16px 5.67% 22px;min-height:138px}
+.map-note a{color:#ffaf83;font-weight:700}
+.map-note a:after{content:" ↗"}
+.map-note p{font-size:15px;line-height:1.6;color:#f1f6f4;margin-top:5px;max-width:none}
+.system .hint{font-size:14px;line-height:1.6;margin-top:28px;color:#536862}
+@media(max-width:940px){.system{grid-template-columns:1fr;gap:28px;padding:28px 0}.circuit{max-width:660px;width:100%;justify-self:center}.system h1{font-size:clamp(34px,7vw,56px)}.system .hint{margin-top:18px}}
+@media(max-width:540px){.circuit svg{font-size:19px}.circuit .job,.circuit .zones{font-size:19px}.circuit [data-part=vp] text:first-of-type{font-size:17px}.map-note{min-height:154px}.circuit [data-part=client] .job{font-size:16px}}
+@media(max-width:650px){header .links{order:3;justify-content:space-between;width:100%}header .langs{margin-left:auto}header nav{right:0}}
+.handoff{display:grid;grid-template-columns:1fr 1fr;gap:18px 7%;padding:48px 0}
+.handoff h2{line-height:1.35;text-wrap:balance;margin:0}
+.handoff a{display:inline-block;margin-top:16px;color:var(--red);font-weight:650}
+@media(max-width:740px){.handoff{grid-template-columns:1fr}}
 </style></head><body>
 <header><a class="brand" href="https://air-base-hub.com/ecosystem/en/">AIR BASE</a>
-<div class="links"><details><summary>Products</summary><nav><a href="https://base.air-base-hub.com/en/">AIR BASE Desktop</a><a href="https://eda.air-base-hub.com/en/">AIR EDA</a><a href="https://vp.air-base-hub.com/en/">AIR Virtual Platform</a><a href="https://sdk.air-base-hub.com/en/">AIR SDK</a><a href="https://air-base-hub.com/ecosystem/en/mcp/">AIR DEV MCP</a><a href="https://air-base-hub.com/">AIR BASE HUB</a></nav></details><a href="https://air-base-hub.com/">HUB ↗</a></div>
+<div class="links"><a href="https://air-base-hub.com/ecosystem/en/#architecture">Architecture</a><details><summary>Products</summary><nav><a href="https://base.air-base-hub.com/en/">AIR BASE Desktop</a><a href="https://eda.air-base-hub.com/en/">AIR EDA</a><a href="https://vp.air-base-hub.com/en/">AIR Virtual Platform</a><a href="https://sdk.air-base-hub.com/en/">AIR SDK</a><a href="https://air-base-hub.com/ecosystem/en/mcp/">AIR DEV MCP</a><a href="https://air-base-hub.com/">AIR BASE HUB</a></nav></details><a href="https://air-base-hub.com/">HUB ↗</a></div>
 <div class="langs"><a href="https://sdk.air-base-hub.com/ja/" >日本語</a><a href="https://sdk.air-base-hub.com/en/" aria-current=page>EN</a><a href="https://sdk.air-base-hub.com/zh/" >中文</a></div></header>
-<main><div class="hero"><div><small>AIR / Developer tools</small>
-<h1>AIR SDK</h1><p>Use the shared schema and Rust or TypeScript types to read AIR projects in your own tools.</p><div class="chips"><a href="https://github.com/bolitecenv/air-sdk/tree/main/schemas">JSON Schema</a><a href="https://github.com/bolitecenv/air-sdk">GitHub ↗</a><a href="https://github.com/bolitecenv/air-sdk/blob/main/schemas/robot.example.json">robot.example.json</a></div></div>
-<figure><svg viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#1b3935" stroke-linejoin="round" stroke-width="1.5">
-<defs>
- <g id="shell">
-  <rect width="260" height="194" rx="24" fill="#b0c6bb"/>
-  <rect y="-12" width="260" height="194" rx="24" fill="#f9faf3"/>
-  <rect x="12" width="236" height="170" rx="16" fill="#d4dfd7"/>
- </g>
- <g id="bolt"><circle r="9" fill="#f4f4e9"/><circle r="4" fill="#304843"/></g>
- <g id="holes"><use href="#bolt" x="26" y="16"/><use href="#bolt" x="234" y="16"/><use href="#bolt" x="26" y="154"/><use href="#bolt" x="234" y="154"/></g>
- <path id="pins" d="M0 0h120" stroke="#efb167" stroke-width="12" stroke-dasharray="4 4"/>
-</defs>
-<g transform="matrix(.95 -.43 .82 .5 75 317)">
- <use href="#shell"/><use href="#holes"/>
- <path d="M42 44h174v88H42zM54 56h150v64H54z"/>
-</g>
-<path d="M113 314V99m197 125V11m-83 370V165m197 126V77" stroke="#bd491a" stroke-dasharray="4 5"/>
-<g transform="matrix(.95 -.43 .82 .5 75 213)">
- <rect x="10" y="6" width="240" height="170" rx="16" fill="#112b29"/>
- <rect x="10" width="240" height="170" rx="16" fill="#24675b"/>
- <path d="M38 24h32l25 25h73l25-25h24M38 32h27l25 25h94l25-25h22M25 74h30l48 48h109M25 82h26l48 48h117M25 90h22l48 48h124M158 81h47l21 21v23" stroke="#8fc6a7" stroke-width="3"/>
- <use href="#holes"/><use href="#pins" x="66" y="14"/><use href="#pins" x="66" y="155"/>
- <rect x="83" y="45" width="94" height="76" fill="#1b2c30" stroke="#eee" stroke-dasharray="3 3" stroke-width="7"/>
- <rect x="82" y="37" width="94" height="76" fill="#203837"/>
- <text x="100" y="81" font-size="24" stroke="none" fill="white" font-family="monospace">AIR</text>
- <path d="M19 50h32v57H6V50z" fill="#eee"/><path d="M6 56v45h9V56z" fill="#243837"/>
- <path d="M207 52v46" stroke="#ff834d" stroke-width="21" stroke-dasharray="9 6"/>
-</g>
-<g transform="matrix(.95 -.43 .82 .5 75 117)">
- <use href="#shell"/><use href="#holes"/>
- <path d="M56 35v100m12-100v100m12-100v100m12-100v100m12-100v100m12-100v100" stroke-width="6" stroke-linecap="round"/>
- <path d="M146 110l30-56h13l25 56h-34l-7-14h16l-8-16-16 30z" fill="#de5024" stroke="none"/>
-</g>
-<path d="M26 24h18m-9-9v18M516 410h18m-9-9v18M40 370h45l30-30M426 189h93" stroke="#ba3b14"/>
-<g font-family="monospace" font-size="13" fill="#ba3b14" stroke="none"><text x="36" y="391">01 / CAD</text><text x="447" y="179">02 / PCB</text></g>
-</svg>
-<figcaption>FIG. 01   /   AIR   ·   EXPLODED VIEW</figcaption></figure></div><section><h2>Start from source</h2><pre>git clone --recurse-submodules https://github.com/bolitecenv/air-sdk.git
+<main><div class="system"><div><h1>AIR SDK</h1><p>Use the shared schema and Rust or TypeScript types to read AIR projects in your own tools.</p><div class="chips"><a href="https://github.com/bolitecenv/air-sdk/tree/main/schemas">JSON Schema</a><a href="https://github.com/bolitecenv/air-sdk">GitHub ↗</a><a href="https://github.com/bolitecenv/air-sdk/blob/main/schemas/robot.example.json">robot.example.json</a></div><p class="hint">Select a product in the diagram to see how it connects.</p></div>
+<div class="circuit" id="architecture" data-start="sdk">
+<svg viewBox="0 0 600 550" role="group" aria-label="How AIR fits together">
+<g class="zones"><text x="34" y="34">Online services</text>
+<text text-anchor="middle" x="300" y="201">Development workspace</text></g>
+<path class="boundary" d="M0 166H600"/>
+<g class="wires">
+<path data-wire="hub base" d="M150 225V132m-7 8 7-8 7 8"/>
+<path data-wire="mcp client" d="M450 225V132m-7 85 7 8 7-8m-14-77 7-8 7 8"/>
+<path data-wire="hub mcp" d="M266 92H334"/>
+<path data-wire="base client" d="M266 265H334"/>
+<path data-wire="base eda" d="M110 305V359"/>
+<path data-wire="base vp" d="M190 305v10l16 16h228l16 16v12"/>
+<path data-wire="sdk" stroke-dasharray="4 5" d="M150 439v29m300-29v29"/>
+</g><a href="https://air-base-hub.com/" data-part="hub" data-info="Choose files to share and review the draft in HUB before publishing. Source code stays on GitHub." transform="translate(34 52)" aria-label="AIR BASE HUB · Share projects">
+<rect width="232" height="80" rx="9"/>
+<path d="M4 7l12-5 12 5-12 5z M4 13l12 5 12-5 M4 19l12 5 12-5 M16 12v12" transform="translate(14 24)"/>
+<text x="57" y="34">AIR BASE HUB</text><text class="job" x="57" y="59">Share projects</text></a><a href="https://air-base-hub.com/ecosystem/en/mcp/" data-part="mcp" data-info="Give your AI client specialist roles, skills and instructions for reviewed tools." transform="translate(334 52)" aria-label="AIR DEV MCP · Design guidance">
+<rect width="232" height="80" rx="9"/>
+<path d="M8 8h16v16H8z M12 4v4m8-4v4M12 24v4m8-4v4M4 12h4m-4 8h4m16-8h4m-4 8h4M13 16h6m-3-3v6" transform="translate(14 24)"/>
+<text x="57" y="34">AIR DEV MCP</text><text class="job" x="57" y="59">Design guidance</text></a><a href="https://base.air-base-hub.com/en/" data-part="base" data-info="Check how a circuit change affects the enclosure and parts list in your local GitHub project." transform="translate(34 225)" aria-label="AIR BASE · Track changes">
+<rect width="232" height="80" rx="9"/>
+<path d="M2 8l14-6 14 6-14 6z M2 14l14 6 14-6 M2 20l14 6 14-6" transform="translate(14 24)"/>
+<text x="57" y="34">AIR BASE</text><text class="job" x="57" y="59">Track changes</text></a><a href="https://air-base-hub.com/ecosystem/en/mcp/#install" data-part="client" data-info="Connect Codex or Antigravity to AIR DEV MCP. Local actions respect the permissions of your client." transform="translate(334 225)" aria-label="AI client · Codex · Antigravity">
+<rect width="232" height="80" rx="9"/>
+<path d="M3 5h26v22H3z M8 11l5 5-5 5m9 0h6" transform="translate(14 24)"/>
+<text x="57" y="34">AI client</text><text class="job" x="57" y="59">Codex · Antigravity</text></a><a href="https://eda.air-base-hub.com/en/" data-part="eda" data-info="Design the board and check changed parts and board outlines against the enclosure in AIR BASE." transform="translate(34 359)" aria-label="AIR EDA · Schematic & PCB">
+<rect width="232" height="80" rx="9"/>
+<path d="M3 3h26v26H3z M3 11h9l4 4v6m13 0h-6V10 M10 21h1m5 0h1m5-11h1" transform="translate(14 24)"/>
+<text x="57" y="34">AIR EDA</text><text class="job" x="57" y="59">Schematic & PCB</text></a><a href="https://vp.air-base-hub.com/en/" data-part="vp" data-info="Run firmware on a virtual board to inspect inputs and outputs before hardware arrives." transform="translate(334 359)" aria-label="AIR Virtual Platform · Test firmware">
+<rect width="232" height="80" rx="9"/>
+<path d="M2 5h28v22H2z M3 17h6l4-7 5 13 4-6h7" transform="translate(14 24)"/>
+<text x="57" y="34">AIR Virtual Platform</text><text class="job" x="57" y="59">Test firmware</text></a><a href="https://sdk.air-base-hub.com/en/" data-part="sdk" data-info="Read and write design data with shared types and schemas to connect your own tools." transform="translate(34 468)" aria-label="AIR SDK · Shared data formats">
+<rect width="532" height="56" rx="9"/>
+<path d="M10 8l-8 8 8 8m12-16 8 8-8 8M19 4l-6 24" transform="translate(14 12)"/>
+<text x="57" y="35">AIR SDK</text><text class="job" x="173" y="35">Shared data formats</text></a></svg>
+<div class="map-note" aria-live="polite"><a href="https://sdk.air-base-hub.com/en/">AIR SDK</a><p>Read and write design data with shared types and schemas to connect your own tools.</p></div>
+</div></div><script>{
+  const map = document.querySelector('.circuit')
+  const note = map.querySelector('.map-note')
+  const parts = [...map.querySelectorAll('[data-part]')]
+  function select(node) {
+    for (const part of parts) {
+      part.classList.toggle('selected', part === node)
+      part.setAttribute('aria-pressed', String(part === node))
+    }
+    for (const wire of map.querySelectorAll('[data-wire]')) {
+      wire.classList.toggle('lit', wire.dataset.wire.split(' ').includes(node.dataset.part))
+    }
+    note.firstElementChild.textContent = node.querySelector('text').textContent
+    note.firstElementChild.href = node.getAttribute('href')
+    note.lastElementChild.textContent = node.dataset.info
+  }
+  for (const part of parts) {
+    part.setAttribute('role', 'button')
+    part.addEventListener('keydown', event => {
+      if (event.key === ' ') {
+        event.preventDefault()
+        select(part)
+      }
+    })
+    part.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      select(part)
+    })
+  }
+  select(parts.find(p => p.dataset.part === map.dataset.start))
+}
+</script><section class="handoff"><h2>Connect your own tool</h2><div><p>Explore the project schema, then use Rust or TypeScript types to preserve fields used by other tools when saving changes.</p><a href="https://base.air-base-hub.com/en/">AIR BASE Desktop ↗</a></div></section><section><h2>Start from source</h2><pre>git clone --recurse-submodules https://github.com/bolitecenv/air-sdk.git
 cd air-sdk
 make test</pre><p>Git · Docker · Make</p></section></main>
 <footer><a href="https://air-base-hub.com/ecosystem/en/">AIR BASE</a><a href="https://air-base-hub.com/ecosystem/en/laser/">Case study</a><a href="https://air-base-hub.com/ecosystem/en/mcp/">AIR DEV MCP</a><a href="https://air-base-hub.com/">AIR BASE HUB ↗</a></footer></body></html>
