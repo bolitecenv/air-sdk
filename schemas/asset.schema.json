@@ -1,0 +1,15 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "type":"object","required":["id","type","url","title","provider","dependsOn"],
+ "properties":{
+ "id":{"type":"string","pattern":"^(project|eda|design|device|simulation|tool):[a-zA-Z0-9_-]{1,128}$"},
+ "materials":{"type":"array","uniqueItems":true,"items":{"enum":["3D","BOM","CAD"]}},
+ "groupId":{"$ref":"#/properties/id"},
+ "type":{"enum":["project","design","device","simulation","tool"]},
+ "provider":{"enum":["hub","eda"]},"title":{"type":"string"},
+ "url":{"type":"string","pattern":"^https://(air-base-hub\\.com|air-eda\\.bolitec\\.online)/"},
+ "dependsOn":{"type":"array","uniqueItems":true,"items":{"type":"string"}},
+ "pin":{"type":"object","required":["repo","commit","digest"],"properties":{
+ "repo":{"type":"string","pattern":"^[a-zA-Z0-9-]+/[a-zA-Z0-9_.-]+$"},
+ "commit":{"type":"string","pattern":"^[a-f0-9]{40}$"},"digest":{"type":"string","pattern":"^[a-f0-9]{64}$"}}}
+ }}

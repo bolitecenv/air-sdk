@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^air-[a-z-]+$"
+    },
+    "task": {
+      "enum": [
+        "electronics",
+        "pcb",
+        "embedded",
+        "mechanical",
+        "review",
+        "product"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "execution": {
+      "const": "client"
+    },
+    "permissions": {
+      "const": [
+        "public-read"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trigger": {
+      "type": "string",
+      "minLength": 1
+    },
+    "instructions": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "workflow": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "title": {
+      "type": "object",
+      "required": [
+        "ja",
+        "en",
+        "zh-Hans"
+      ],
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "description": {
+      "type": "object",
+      "required": [
+        "ja",
+        "en",
+        "zh-Hans"
+      ],
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "id",
+    "task",
+    "version",
+    "execution",
+    "permissions",
+    "name",
+    "trigger",
+    "instructions",
+    "skills",
+    "workflow",
+    "title",
+    "description"
+  ],
+  "additionalProperties": false
+}

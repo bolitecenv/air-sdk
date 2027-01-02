@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "boards": [
+    {
+      "id": "main", "name": "Controller",
+      "files": {"board":"eda/controller.air-eda.zip","mech":"eda/controller.mech.json","step":"eda/controller.step","cad":"case.sc","shell":"case.step","bom":"eda/bom.csv"},
+      "pose": {"offset":[-20,-10,3],"rotation":[0,0,0],"occurrence":"occ-5"},
+      "constraints": [
+        {"ref":"J1","feature":"FrontPort","target":"Service opening","axis":"x","at":[0,-12,6],"width":11,"tolerance":0.25}
+      ]
+    },
+    {
+      "id":"panel","name":"Front panel",
+      "files":{"board":"panel.air-eda.zip","cad":"case.sc"},
+      "pose":{"offset":[0,-10,5],"rotation":[90,0,0]}
+    }
+  ],
+  "links":[
+    {"id":"debug","kind":"cable","from":{"board":"main","pin":"J2.1","net":"TX"},"to":{"board":"panel","pin":"J1.2","net":"RX"}}
+  ],
+  "pending":["Confirm cable length before assembly."]
+}

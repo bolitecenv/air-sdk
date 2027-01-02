@@ -66,3 +66,4 @@ pub fn merge_metadata<T: Serialize>(mut stored: Value, patch: &T) -> std::io::Re
     }
     Ok(stored)
 }
+pub mod design;

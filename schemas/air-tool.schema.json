@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "name",
+    "type",
+    "category",
+    "license",
+    "description",
+    "privacy"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 90
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 90
+    },
+    "type": {
+      "enum": [
+        "web",
+        "download",
+        "cli",
+        "mcp"
+      ]
+    },
+    "category": {
+      "enum": [
+        "circuit",
+        "power",
+        "pcb",
+        "embedded",
+        "mechanical",
+        "conversion",
+        "software",
+        "other"
+      ]
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https://",
+      "maxLength": 1024
+    },
+    "description": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "ja": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "zh-Hans": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        }
+      }
+    },
+    "details": {
+      "type": "object",
+      "minProperties": 0,
+      "additionalProperties": false,
+      "properties": {
+        "ja": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "zh-Hans": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        }
+      }
+    },
+    "thumbnail": {
+      "type": "string",
+      "maxLength": 180,
+      "pattern": "^[\\w-]+(/[\\w-]+)*\\.(png|jpe?g|webp)$"
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "execution",
+        "externalTransmission"
+      ],
+      "properties": {
+        "execution": {
+          "enum": [
+            "browser",
+            "local",
+            "server"
+          ]
+        },
+        "externalTransmission": {
+          "type": "boolean"
+        }
+      }
+    },
+    "devices": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      }
+    },
+    "components": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      }
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      }
+    },
+    "ai": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "runtime": {
+          "const": "javascript"
+        },
+        "entrypoint": {
+          "const": "calculate.mjs"
+        },
+        "export": {
+          "const": "calculate"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "inputs": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 20,
+          "propertyNames": {
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,31}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 20,
+          "propertyNames": {
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,31}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        },
+        "examples": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "input": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              "output": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "input",
+              "output"
+            ]
+          }
+        }
+      },
+      "required": [
+        "runtime",
+        "entrypoint",
+        "export",
+        "sha256",
+        "inputs",
+        "outputs",
+        "examples"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "type": {
+        "const": "web"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "url"
+    ]
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        }
+      },
+      "not": {
+        "required": [
+          "ai"
+        ]
+      }
+    },
+    {
+      "properties": {
+        "schemaVersion": {
+          "const": 2
+        },
+        "privacy": {
+          "properties": {
+            "externalTransmission": {
+              "const": false
+            }
+          }
+        }
+      },
+      "required": [
+        "ai"
+      ]
+    }
+  ]
+}
