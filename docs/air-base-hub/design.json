@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "boards": [
+    {
+      "id": "main",
+      "name": "Control board",
+      "sheets": 1,
+      "file": "main.view.json",
+      "sha256": "9c2bf643ac7c84915e65b569318ebb43bdce576c50517df2471127190d108fa9",
+      "bom": [
+        {
+          "value": "Clock probe",
+          "refs": [
+            "U6",
+            "U7"
+          ],
+          "package": "Probe"
+        }
+      ]
+    },
+    {
+      "id": "io",
+      "name": "I/O board",
+      "sheets": 1,
+      "file": "io.view.json",
+      "sha256": "e36ca90413d4e41a83b8af4bdd335f7fa29716b58cdfc7f4cc96147ee1328ae7",
+      "bom": [
+        {
+          "value": "Sense probe",
+          "refs": [
+            "U6",
+            "U7"
+          ],
+          "package": "Probe"
+        }
+      ]
+    }
+  ]
+}
